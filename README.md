@@ -4,6 +4,8 @@ Record a decision with the exact work behind it. Later, compare the files you re
 
 A typical use is an AI evaluation where the score stayed the same but the grading rule changed. Save the actual rubric, inputs, run log and review. The included example is fictional.
 
+**Proprietary software · All rights reserved.** The public downloads contain the local helpers only. The Timevolt service code stays private. See the [license notice](https://github.com/uplinc/timevolt-decisions/blob/main/LICENSE) or email support@timevolt.com about permissions.
+
 ## Start in a browser
 
 [Explore the register](https://timevolt.com/developers/#register). Select **Open saved records** to import decision JSON, or use **Record a decision** on the [business page](https://timevolt.com/business/). You can download a private register for later and export a spreadsheet. Keep your originals.
@@ -27,10 +29,10 @@ print(path, compare(record, paths))
 
 ## JavaScript and Node.js 20 or later
 
-Install the JavaScript package from the GitHub release. Use this exact URL so you get the Timevolt package.
+Install [timevolt-decisions from npm](https://www.npmjs.com/package/timevolt-decisions).
 
 ```sh
-npm install https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions-0.1.0.tgz
+npm install timevolt-decisions@0.1.2
 ```
 
 From a source checkout, use `npm ci --ignore-scripts` and run `node cli.js` instead of `npx --no timevolt-decisions`.
@@ -50,9 +52,9 @@ Both CLIs accept `compare INDEX.json FILE...` and return exit status 0 for a com
 
 ## MCP for a local assistant
 
-[Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.uplinc%2Ftimevolt-decisions/versions/0.1.0) · `io.github.uplinc/timevolt-decisions`
+[Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.uplinc%2Ftimevolt-decisions/versions/0.1.2) · `io.github.uplinc/timevolt-decisions`
 
-[Download the desktop bundle](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions.mcpb) for a client supporting MCPB and Node.js 20+. Select the files in the extension settings. To verify the bundle, compare its SHA-256 with [the release digest](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions.mcpb.sha256).
+[Download the desktop bundle](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.2/timevolt-decisions.mcpb) for a client supporting MCPB and Node.js 20+. Select the files in the extension settings. To verify the bundle, compare its SHA-256 with [the release digest](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.2/timevolt-decisions.mcpb.sha256).
 
 For a client using standard input and output, substitute absolute paths to files you authorize the client and model to know about.
 
@@ -61,7 +63,7 @@ For a client using standard input and output, substitute absolute paths to files
   "mcpServers": {
     "timevolt-decisions": {
       "command": "npx",
-      "args": ["-y", "--package=https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions-0.1.0.tgz", "timevolt-decisions", "mcp", "/path/to/brief.txt", "/path/to/review.txt"]
+      "args": ["-y", "timevolt-decisions@0.1.2", "mcp", "/path/to/brief.txt", "/path/to/review.txt"]
     }
   }
 }

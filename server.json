@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.uplinc/timevolt-decisions",
-  "description": "Prepare and compare local SHA-256 indexes for decisions and selected work files.",
-  "version": "0.1.0",
+  "description": "Proprietary local tools to hash selected files and compare decision records.",
+  "version": "0.1.2",
   "repository": {
     "url": "https://github.com/uplinc/timevolt-decisions",
     "source": "github"
@@ -10,11 +10,33 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions.mcpb",
-      "fileSha256": "592826595f65031d346700744a85fad6c4415ff5d415952c3e38ef7a7c214470",
+      "identifier": "https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.2/timevolt-decisions.mcpb",
+      "fileSha256": "75e73aa5fa33a0eacb99d99ff5842827a7653ac7c1395b9b5a13fedabf26ee59",
       "transport": {
         "type": "stdio"
       }
+    },
+    {
+      "registryType": "npm",
+      "identifier": "timevolt-decisions",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "valueHint": "file",
+          "description": "Absolute path of an input to hash at startup. Repeat for each file.",
+          "isRepeated": true,
+          "isRequired": false,
+          "format": "filepath"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "name": "timevolt-decisions",
-  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "version": "0.1.2",
   "description": "Prepare and compare private decision records locally from JavaScript, the CLI or an MCP client.",
   "type": "module",
   "exports": "./index.js",

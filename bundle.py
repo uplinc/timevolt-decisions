@@ -19,5 +19,6 @@ for p in sorted(pkgs):
     notices.append(info['name']+' '+info['version']+'\n'+'\n'.join(q.read_text() for q in licenses))
 (out/'THIRD-PARTY-NOTICES.txt').write_text('\n\n'.join(notices))
 (out/'manifest.json').write_bytes(Path('manifest.json').read_bytes())
-assert {p.name for p in out.iterdir()}=={'THIRD-PARTY-NOTICES.txt','server.cjs','manifest.json'}
+(out/'LICENSE').write_bytes(Path('LICENSE').read_bytes())
+assert {p.name for p in out.iterdir()}=={'LICENSE','THIRD-PARTY-NOTICES.txt','server.cjs','manifest.json'}
 subprocess.run(['mcpb','pack',str(out),str(dest/'timevolt-decisions.mcpb')],check=True)

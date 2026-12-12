@@ -8,7 +8,7 @@ export async function serve(paths){
   const files=[];
   for(const path of paths)files.push(await describe(path));
   if(files.length)indexOfFiles(files,'Validate snapshot');
-  const server=new McpServer({name:'timevolt-decisions',version:'0.1.0'});
+  const server=new McpServer({name:'timevolt-decisions',version:'0.1.2'});
   const annotations={readOnlyHint:true,destructiveHint:false,openWorldHint:false};
   const result=data=>({content:[{type:'text',text:JSON.stringify(data)}]});
   function tool(name,description,inputSchema,execute){
