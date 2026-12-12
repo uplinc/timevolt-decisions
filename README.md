@@ -27,16 +27,16 @@ print(path, compare(record, paths))
 
 ## JavaScript and Node.js 20 or later
 
-Install from the GitHub release.
+Install the JavaScript package from the GitHub release. Use this exact URL so you get the Timevolt package.
 
 ```sh
 npm install https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions-0.1.0.tgz
 ```
 
-From a source checkout, use `npm ci --ignore-scripts` and run `node cli.js` instead of `npx timevolt-decisions`.
+From a source checkout, use `npm ci --ignore-scripts` and run `node cli.js` instead of `npx --no timevolt-decisions`.
 
 ```sh
-npx timevolt-decisions prepare --decision "Hold release" --reason "Grading rule changed" examples/brief.txt examples/review.txt
+npx --no timevolt-decisions prepare --decision "Hold release" --reason "Grading rule changed" examples/brief.txt examples/review.txt
 ```
 
 ```js
@@ -49,6 +49,8 @@ console.log(await save(record), await compare(record, paths));
 Both CLIs accept `compare INDEX.json FILE...` and return exit status 0 for a complete name and content match, 1 for differences and 2 for errors. A renamed file appears as missing and extra. For a correction, add `--previous` and the prior decision filename to the prepare command. Include the full current set of files. Keep both versions.
 
 ## MCP for a local assistant
+
+[Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.uplinc%2Ftimevolt-decisions/versions/0.1.0) · `io.github.uplinc/timevolt-decisions`
 
 [Download the desktop bundle](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions.mcpb) for a client supporting MCPB and Node.js 20+. Select the files in the extension settings. To verify the bundle, compare its SHA-256 with [the release digest](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions.mcpb.sha256).
 
