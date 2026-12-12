@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.uplinc/timevolt-decisions",
+  "description": "Prepare and compare local SHA-256 indexes for decisions and selected work files.",
+  "version": "0.1.0",
+  "repository": {"url": "https://github.com/uplinc/timevolt-decisions", "source": "github"},
+  "packages": [{
+    "registryType": "npm",
+    "identifier": "timevolt-decisions",
+    "version": "0.1.0",
+    "transport": {"type":"stdio"},
+    "packageArguments": [
+      {"type":"positional","value":"mcp"},
+      {"type":"positional","valueHint":"file","description":"Absolute path of an input to hash at startup. Repeat for each file.","isRepeated":true,"isRequired":false,"format":"filepath"}
+    ]
+  }]
+}

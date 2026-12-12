@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "timevolt-decisions"
+version = "0.1.0"
+description = "Create local SHA-256 indexes of decisions and supporting files, and compare later copies."
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["timevolt","decision-log","sha256","file-integrity"]
+
+[project.urls]
+Homepage = "https://timevolt.com/developers/"
+Source = "https://github.com/uplinc/timevolt-decisions"
+
+[project.scripts]
+timevolt-decisions-py = "timevolt_decisions:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["timevolt_decisions"]
+
+[tool.hatch.build.targets.sdist]
+include = ["timevolt_decisions/*.py", "pyproject.toml", "README.md", "LICENSE", "examples/*.txt", "test_python.py"]

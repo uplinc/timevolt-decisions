@@ -1,0 +1,16 @@
+{
+  "name": "timevolt-decisions",
+  "version": "0.1.0",
+  "description": "Prepare and compare private decision records locally from JavaScript, the CLI or an MCP client.",
+  "type": "module",
+  "exports": "./index.js",
+  "bin": {"timevolt-decisions": "./cli.js"},
+  "files": ["index.js","cli.js","mcp.js","examples","LICENSE","README.md"],
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test test.mjs"},
+  "homepage": "https://timevolt.com/developers/",
+  "repository": {"type": "git", "url": "git+https://github.com/uplinc/timevolt-decisions.git"},
+  "mcpName": "io.github.uplinc/timevolt-decisions",
+  "keywords": ["mcp","decision-log","sha256","timevolt","ai-agents"],
+  "dependencies": {"@modelcontextprotocol/sdk":"1.32.2","zod":"^4.3.6"}
+}
