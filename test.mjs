@@ -24,7 +24,7 @@ test('prepare, compare and link',async()=>{
 });
 test('MCP stdio client',async()=>{
  const client=new Client({name:'test',version:'1.0.0'});
- await client.connect(new StdioClientTransport({command:process.execPath,args:[resolve('cli.js'),'mcp',...files]}));
+ await client.connect(new StdioClientTransport({command:process.execPath,args:process.env.MCP_BUNDLE?[process.env.MCP_BUNDLE,...files]:[resolve('cli.js'),'mcp',...files]}));
  try{
   assert.equal((await client.listTools()).tools.length,3);
   const call=async(name,args={})=>JSON.parse((await client.callTool({name,arguments:args})).content[0].text);

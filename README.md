@@ -27,7 +27,13 @@ print(path, compare(record, paths))
 
 ## JavaScript and Node.js 20 or later
 
-Install with `npm install timevolt-decisions`. From a source checkout, use `npm ci --ignore-scripts` and run `node cli.js` instead of `npx timevolt-decisions`.
+Install from the GitHub release.
+
+```sh
+npm install https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions-0.1.0.tgz
+```
+
+From a source checkout, use `npm ci --ignore-scripts` and run `node cli.js` instead of `npx timevolt-decisions`.
 
 ```sh
 npx timevolt-decisions prepare --decision "Hold release" --reason "Grading rule changed" examples/brief.txt examples/review.txt
@@ -44,14 +50,16 @@ Both CLIs accept `compare INDEX.json FILE...` and return exit status 0 for a com
 
 ## MCP for a local assistant
 
-In your MCP client's configuration, substitute absolute paths to files you authorize the client and model to know about.
+[Download the desktop bundle](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions.mcpb) for a client supporting MCPB and Node.js 20+. Select the files in the extension settings. To verify the bundle, compare its SHA-256 with [the release digest](https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions.mcpb.sha256).
+
+For a client using standard input and output, substitute absolute paths to files you authorize the client and model to know about.
 
 ```json
 {
   "mcpServers": {
     "timevolt-decisions": {
       "command": "npx",
-      "args": ["-y", "timevolt-decisions@0.1.0", "mcp", "/path/to/brief.txt", "/path/to/review.txt"]
+      "args": ["-y", "--package=https://github.com/uplinc/timevolt-decisions/releases/download/v0.1.0/timevolt-decisions-0.1.0.tgz", "timevolt-decisions", "mcp", "/path/to/brief.txt", "/path/to/review.txt"]
     }
   }
 }
@@ -75,7 +83,19 @@ For an independent date, select the decision JSON **and the original files toget
 
 A local index is editable and has no independent date or signature. A verified receipt can show existence by a date. Neither proves authorization, factual accuracy, completeness of the work or the actual time of an event. An earlier hash links versions without establishing an authoritative sequence. The helpers do not call the receipt service. A commercial API remains a proposal.
 
+## Which handoff would you try?
+
+We are testing three proposed monthly prices. The tools above work locally. No paid service or checkout is available. Select an option to draft an email to Timevolt with the task, your role, the next date you could try it and whether the price would fit. Leave out client data, files and keys.
+
+| Situation | Proposed pilot |
+| --- | --- |
+| A client wants to see which AI resolutions made it onto an invoice. | [Agency review of up to ten reports at $99](mailto:support@timevolt.com?subject=Timevolt%20A99%20%7C%20GitHub%20billing%20review) |
+| A teammate needs to find the earlier quote and check the support term. | [Daily team decision history at $29](mailto:support@timevolt.com?subject=Timevolt%20H29%20%7C%20GitHub%20team%20history) |
+| Your product needs to request a dated receipt that a customer can check. | [Embedded API starting at $299](mailto:support@timevolt.com?subject=Timevolt%20E299%20%7C%20GitHub%20embedded%20receipts) |
+
 ## Development
+
+For the desktop bundle, run `npm ci --ignore-scripts` and `python3 bundle.py OUTPUT_DIRECTORY` with esbuild 0.27.4 and @anthropic-ai/mcpb 2.1.2 on PATH. Use a fresh output directory.
 
 Use `python3 -m unittest test_python` and `npm test`. To discuss scheduled reports or API integration, visit [Timevolt for developers](https://timevolt.com/developers/). Do not include client data or keys.
 

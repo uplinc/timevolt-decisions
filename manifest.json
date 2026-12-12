@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "timevolt-decisions",
+  "display_name": "Timevolt Decisions",
+  "version": "0.1.0",
+  "description": "Compare decisions with the files behind them. Hash only the files selected at startup.",
+  "long_description": "Choose up to 99 distinct files to hash locally. Restart after changes. Your assistant may share names, hashes and decision notes with its provider. Select only authorized files. The server returns a record for you to save. Independent dating requires a separate receipt.",
+  "author": {"name": "Timevolt", "url": "https://timevolt.com/developers/"},
+  "repository": {"type":"git","url":"https://github.com/uplinc/timevolt-decisions.git"},
+  "homepage": "https://timevolt.com/developers/",
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {"command":"node","args":["${__dirname}/server.cjs","${user_config.files}"]}
+  },
+  "user_config": {
+    "files": {"type":"file","multiple":true,"required":true,"title":"Files to hash","description":"Select 1 to 99 files with distinct names. The client can see their names and hashes. Restart to refresh."}
+  },
+  "tools":[
+    {"name":"list_inputs","description":"List the startup file names, sizes and hashes."},
+    {"name":"prepare_decision","description":"Prepare a decision record for you to save."},
+    {"name":"compare_decision","description":"Compare an earlier record with the startup snapshot."}
+  ],
+  "compatibility":{"runtimes":{"node":">=20"}}
+}

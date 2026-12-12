@@ -1,0 +1,22 @@
+name: Publish verified MCP bundle
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'uplinc/timevolt-decisions' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      id-token: write
+    steps:
+      - name: Verify manifest and publisher, then submit to MCP Registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL "https://raw.githubusercontent.com/uplinc/timevolt-decisions/$GITHUB_SHA/server.json" -o server.json
+          echo '6857436176a35944da45eb15d32e8134c7489c6929272207ba188c3f00c4cb84  server.json' | sha256sum -c -
+          curl --retry 3 -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo '0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  publisher.tar.gz' | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
